@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F3EA">
-<meta name="description" content="우리 집 기록장 — 딸 독서기록, 엄마 독서기록, 매일 감사일기, 보유 책장과 회독을 한곳에">
-<title>딸 독서기록 · 우리 집 독서 노트</title>
+<meta name="description" content="우리 집 기록장 — 민아의 독서기록, 엄마 독서기록, 매일 감사일기, 보유 책장과 회독을 한곳에">
+<title>민아의 독서기록 · 우리 집 독서 노트</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -65,7 +65,7 @@ body{
 .masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
 .eyebrow{margin:0 0 8px;font-size:11.5px;letter-spacing:.2em;font-weight:700;color:var(--ko)}
 h1{margin:0;font-size:clamp(26px,4.8vw,38px);line-height:1.16;font-weight:600;letter-spacing:-.02em}
-.lede{margin:8px 0 0;color:var(--ink-soft);font-size:13.5px}
+.lede{margin:8px 0 0;color:var(--ink-soft);font-size:13.5px;word-break:keep-all;overflow-wrap:break-word}
 .today{font-size:12px;color:var(--ink-faint);letter-spacing:.05em;white-space:nowrap;padding-bottom:3px}
 
 /* ---------- cards ---------- */
@@ -233,13 +233,13 @@ tr.total-row:hover td{background:#FAF4E8}
 .empty{text-align:center;padding:20px 10px 10px}
 .empty svg{width:150px;height:auto;margin-bottom:4px}
 .empty h3{margin:0 0 6px;font-size:15.5px;font-weight:600}
-.empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:34ch;line-height:1.65}
+.empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:34ch;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 .empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .empty-filter{margin:14px 0 6px;text-align:center;color:var(--ink-soft);font-size:13.5px}
 .link-btn{border:0;background:none;font:inherit;font-size:13px;color:var(--ko);text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:4px}
 
 /* ---------- data card ---------- */
-.data-note{margin:0 0 13px;font-size:12.5px;color:var(--ink-soft);line-height:1.65;max-width:62ch}
+.data-note{margin:0 0 13px;font-size:12.5px;color:var(--ink-soft);line-height:1.65;max-width:62ch;word-break:keep-all;overflow-wrap:break-word}
 .data-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .data-actions .btn{min-height:38px;font-size:13px;padding:8px 13px}
 .danger-text{color:var(--danger);border-color:#E6CFC8}
@@ -269,6 +269,59 @@ footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-faint)
   .modal-actions{flex-direction:row-reverse;flex-wrap:wrap}
   .modal-actions .btn{flex:1 1 auto;width:auto}
 }
+/* =========================================================
+   민아의 독서기록 탭 — 테라코타 포인트 · 손그림 장식
+   ========================================================= */
+:root{
+  --ko-deep:#9A3F2A;
+  --ko-line:#F1D6C9;
+}
+
+/* ---------- 상단 인사 배너 ---------- */
+.mina-hero{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:17px 20px;margin:0 0 16px;border-radius:20px;overflow:hidden;
+  border:1px solid #EFDFC9;
+  background:
+    radial-gradient(120% 150% at 0% 0%, #FDF0E6 0%, rgba(253,240,230,0) 58%),
+    radial-gradient(110% 130% at 100% 100%, #EAF3F0 0%, rgba(234,243,240,0) 52%),
+    var(--card);
+  box-shadow:var(--shadow);
+}
+.mina-hero::before{
+  content:'';position:absolute;inset:7px;border-radius:14px;
+  border:1px dashed rgba(185,79,56,.16);pointer-events:none;
+}
+.mina-hero-copy{position:relative;z-index:1;min-width:0}
+.mina-hero-kicker{margin:0 0 5px;font-size:10px;letter-spacing:.22em;font-weight:700;color:var(--ko);opacity:.85}
+.mina-hero-title{margin:0;font-size:clamp(16px,2.4vw,20px);line-height:1.45;font-weight:600;letter-spacing:-.015em;color:var(--ink);text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+.mina-hero-stats{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+.mina-pill{
+  display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;
+  font-size:11.5px;color:var(--ink-soft);background:rgba(255,253,248,.88);
+  border:1px solid #EDDFC9;border-radius:99px;padding:3px 10px;font-variant-numeric:tabular-nums;
+}
+.mina-pill b{color:var(--ko);font-size:12.5px;font-weight:700}
+.mina-hero-art{position:relative;z-index:1;display:block;width:164px;height:auto;flex:0 0 auto;margin:-6px -6px -8px 0}
+@media(max-width:560px){
+  .mina-hero{padding:14px 16px;gap:8px;border-radius:18px}
+  .mina-hero-art{width:108px;margin:-4px -8px -6px 0}
+}
+@media(max-width:370px){
+  .mina-hero-art{width:88px}
+  .mina-hero-title{font-size:15.5px}
+}
+
+/* ---------- 카드·뱃지 포인트 ---------- */
+#viewReading .summary .card.stat{background:linear-gradient(160deg,#FFFDF8 0%,#FCF3E9 100%)}
+#viewReading .summary .ko-card{background:linear-gradient(160deg,#FFFDF8 0%,#FDF0EA 100%)}
+#viewReading .summary .en-card{background:linear-gradient(160deg,#FFFDF8 0%,#EEF5F3 100%)}
+#viewReading .stat.total .stat-label::before{content:'✦';color:var(--gold);font-size:10px;margin-right:1px;line-height:1}
+#viewReading .section-head .num{background:var(--ko-soft);border-color:var(--ko-line)}
+#viewReading .list-count{background:var(--ko-soft);color:var(--ko);border-radius:99px;padding:2px 9px;font-weight:700}
+#viewReading .btn-primary{background:var(--ko-deep);border-color:var(--ko-deep)}
+#viewReading .btn-primary:hover{background:#83331F}
+
 /* =========================================================
    감사일기 탭 — 세이지 그린 포인트
    ========================================================= */
@@ -428,7 +481,7 @@ footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-faint)
 .gd-actions{display:flex;gap:2px;flex-shrink:0;margin-top:-4px}
 .gd-empty .gd-empty-ico{width:76px;height:76px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--gd-soft-2);border:1px solid var(--gd-line);font-size:32px}
 .gd-empty h3{margin:0 0 6px;font-size:15.5px;font-weight:600}
-.gd-empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:36ch;line-height:1.65}
+.gd-empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:36ch;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 .gd-empty .empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .gd-empty{padding:18px 8px 8px;text-align:center}
 .gd-date-group-label{display:flex;align-items:center;gap:8px;margin:0}
@@ -541,7 +594,7 @@ footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-faint)
 .sh-empty{padding:22px 10px 10px;text-align:center}
 .sh-empty .sh-empty-ico{width:80px;height:80px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sh-soft);border:1px solid var(--sh-line);font-size:34px}
 .sh-empty h3{margin:0 0 6px;font-size:15.5px;font-weight:600}
-.sh-empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:36ch;line-height:1.65}
+.sh-empty p{margin:0 auto 15px;color:var(--ink-soft);font-size:13px;max-width:36ch;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 .sh-empty .empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .sh-filter-empty{padding:20px 8px;text-align:center;font-size:13px;color:var(--ink-soft)}
 
@@ -641,8 +694,8 @@ td.mn-cnt{color:var(--mn);font-weight:600}
   <header class="masthead">
     <div>
       <p class="eyebrow" id="mastEyebrow">우리 집 독서 노트</p>
-      <h1 id="mastTitle">딸 독서기록</h1>
-      <p class="lede" id="mastLede">한글책과 영어책, 한 권씩 쌓이는 기록</p>
+      <h1 id="mastTitle">민아의 독서기록</h1>
+      <p class="lede" id="mastLede">한글책과 영어책, 한 권씩 쌓이는 민아의 기록</p>
     </div>
     <span class="today" id="todayLabel"></span>
   </header>
@@ -651,7 +704,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
   <nav class="mainnav" role="tablist" aria-label="기록 종류">
     <button class="navtab is-active" type="button" role="tab" id="tabReading" aria-selected="true" aria-controls="viewReading" data-view="reading">
       <span class="navtab-ico" aria-hidden="true">📚</span>
-      <span class="navtab-txt"><b>딸 독서기록</b><small>한글책 · 영어책</small></span>
+      <span class="navtab-txt"><b>민아의 독서기록</b><small>한글책 · 영어책</small></span>
     </button>
     <button class="navtab" type="button" role="tab" id="tabMom" aria-selected="false" aria-controls="viewMom" data-view="mom" tabindex="-1">
       <span class="navtab-ico" aria-hidden="true">🌷</span>
@@ -669,10 +722,47 @@ td.mn-cnt{color:var(--mn);font-weight:600}
 
   <div class="view" id="viewReading" role="tabpanel" tabindex="0" aria-labelledby="tabReading">
 
+  <!-- 민아의 독서기록 인사 배너 -->
+  <section class="mina-hero" aria-label="민아의 독서기록 안내">
+    <div class="mina-hero-copy">
+      <p class="mina-hero-kicker">MINA'S READING LOG</p>
+      <p class="mina-hero-title serif">한 권 한 권, 민아의 이야기가 쌓여요</p>
+      <p class="mina-hero-stats">
+        <span class="mina-pill">이번 달 <b id="heroMonth">0</b>권</span>
+        <span class="mina-pill">지금까지 <b id="heroTotal">0</b>권</span>
+      </p>
+    </div>
+    <svg class="mina-hero-art" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+      <circle cx="86" cy="62" r="46" fill="#FBEEE3"/>
+      <circle cx="86" cy="62" r="46" fill="none" stroke="#F2DDC9" stroke-width="1.2"/>
+      <ellipse cx="86" cy="100" rx="40" ry="5" fill="#EFE2D0"/>
+      <path d="M86 53c-10-6-21-8-31-6v37c10-2 21 0 31 6z" fill="#FFFDF8" stroke="#D97A5F" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M86 53c10-6 21-8 31-6v37c-10-2-21 0-31 6z" fill="#FFFDF8" stroke="#D97A5F" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M86 53v43" stroke="#E7CEBE" stroke-width="1.4"/>
+      <path d="M63 62c5-.4 10 .6 15 2.6M63 70c5-.4 10 .6 15 2.6M63 78c5-.4 10 .6 15 2.6" stroke="#E2D3C0" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M94 64.6c5-2 10-3 15-2.6M94 72.6c5-2 10-3 15-2.6M94 80.6c5-2 10-3 15-2.6" stroke="#E2D3C0" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M96 48h9v17l-4.5-4.2-4.5 4.2z" fill="#4E8A8B"/>
+      <path d="M133 20l2.4 5.1 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6-4.1-3.9 5.6-.7z" fill="#E9C78C"/>
+      <circle cx="30" cy="34" r="2.6" fill="#E7A996"/>
+      <circle cx="146" cy="74" r="2.4" fill="#BCD6D4"/>
+      <g transform="translate(28 84)">
+        <circle cx="0" cy="-7.4" r="4.3" fill="#F0C2B4"/>
+        <circle cx="6.4" cy="-3.7" r="4.3" fill="#F0C2B4"/>
+        <circle cx="6.4" cy="3.7" r="4.3" fill="#F0C2B4"/>
+        <circle cx="0" cy="7.4" r="4.3" fill="#F0C2B4"/>
+        <circle cx="-6.4" cy="3.7" r="4.3" fill="#F0C2B4"/>
+        <circle cx="-6.4" cy="-3.7" r="4.3" fill="#F0C2B4"/>
+        <circle cx="0" cy="0" r="3.3" fill="#E9C78C"/>
+      </g>
+      <path d="M28 92v18" stroke="#93A882" stroke-width="2" stroke-linecap="round"/>
+      <path d="M28 100c-6-1-9-5-9-9 5 0 8 4 9 9z" fill="#A9BC97"/>
+    </svg>
+  </section>
+
   <!-- 01 요약 -->
   <section class="summary" aria-label="누적 권수 요약">
     <article class="card stat total">
-      <p class="stat-label">전체 누적</p>
+      <p class="stat-label">민아가 읽은 책</p>
       <p class="stat-value"><span id="statTotal">0</span><span class="unit">권</span></p>
       <div class="ratio-bar" role="img" aria-label="한글책과 영어책 비율">
         <span class="ratio-ko" id="ratioKo"></span>
@@ -697,7 +787,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
   <section class="card form-card" id="formCard">
     <div class="section-head">
       <span class="num">01</span>
-      <h2 id="formTitle">한 권 기록하기</h2>
+      <h2 id="formTitle">민아의 한 권 기록하기</h2>
       <span class="hint" id="editHint" hidden>수정 중</span>
     </div>
     <form id="entryForm" novalidate>
@@ -781,12 +871,12 @@ td.mn-cnt{color:var(--mn);font-weight:600}
       <span class="num">04</span>
       <h2>데이터 보관</h2>
     </div>
-    <p class="data-note">기록은 이 브라우저에 자동 저장됩니다. 기기를 바꾸거나 브라우저를 정리하기 전에 JSON 파일로 내보내 두면 그대로 되살릴 수 있어요. 내보내기 파일에는 <b>딸 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>이 함께 담깁니다.</p>
+    <p class="data-note">기록은 이 브라우저에 자동 저장됩니다. 기기를 바꾸거나 브라우저를 정리하기 전에 JSON 파일로 내보내 두면 그대로 되살릴 수 있어요. 내보내기 파일에는 <b>민아의 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>이 함께 담깁니다.</p>
     <div class="data-actions">
       <button class="btn btn-ghost" type="button" id="exportBtn">JSON 내보내기 (전체)</button>
       <button class="btn btn-ghost" type="button" id="importBtn">JSON 가져오기</button>
-      <button class="btn btn-ghost" type="button" id="sampleBtn">딸 독서기록 샘플</button>
-      <button class="btn btn-ghost danger-text" type="button" id="clearBtn">딸 독서기록만 비우기</button>
+      <button class="btn btn-ghost" type="button" id="sampleBtn">민아의 독서기록 샘플</button>
+      <button class="btn btn-ghost danger-text" type="button" id="clearBtn">민아의 독서기록만 비우기</button>
       <span class="storage-note" id="storageNote"></span>
     </div>
   </section>
@@ -914,7 +1004,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
         <span class="num mn-num">05</span>
         <h2>엄마 독서기록 보관</h2>
       </div>
-      <p class="data-note">엄마 독서기록도 이 브라우저에만 저장됩니다 (momReadingLog.v1). 아래 내보내기는 <b>딸 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담고, 예전 파일을 가져와도 없는 항목만 채워 넣습니다.</p>
+      <p class="data-note">엄마 독서기록도 이 브라우저에만 저장됩니다 (momReadingLog.v1). 아래 내보내기는 <b>민아의 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담고, 예전 파일을 가져와도 없는 항목만 채워 넣습니다.</p>
       <div class="data-actions">
         <button class="btn btn-ghost" type="button" id="mnExportBtn">JSON 내보내기 (전체)</button>
         <button class="btn btn-ghost" type="button" id="mnImportBtn">JSON 가져오기</button>
@@ -1030,7 +1120,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
         <span class="num gd-num">04</span>
         <h2>감사일기 보관</h2>
       </div>
-      <p class="data-note">감사일기도 이 브라우저에 자동 저장됩니다. 아래 내보내기는 <b>딸 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담아 두었다가 그대로 복원할 수 있어요. 예전에 받은 독서기록 전용 JSON을 가져와도 독서기록만 채워지고 나머지 기록은 그대로 남습니다.</p>
+      <p class="data-note">감사일기도 이 브라우저에 자동 저장됩니다. 아래 내보내기는 <b>민아의 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담아 두었다가 그대로 복원할 수 있어요. 예전에 받은 독서기록 전용 JSON을 가져와도 독서기록만 채워지고 나머지 기록은 그대로 남습니다.</p>
       <div class="data-actions">
         <button class="btn btn-ghost" type="button" id="gdExportBtn">JSON 내보내기 (전체)</button>
         <button class="btn btn-ghost" type="button" id="gdImportBtn">JSON 가져오기</button>
@@ -1170,7 +1260,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
         <span class="num sh-num">04</span>
         <h2>책장 보관</h2>
       </div>
-      <p class="data-note">책장도 이 브라우저에 자동 저장됩니다. 아래 내보내기는 <b>딸 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담아 두었다가 그대로 복원할 수 있어요. 예전 독서기록 전용 JSON을 가져와도 나머지 기록은 그대로 남습니다.</p>
+      <p class="data-note">책장도 이 브라우저에 자동 저장됩니다. 아래 내보내기는 <b>민아의 독서기록 · 엄마 독서기록 · 감사일기 · 우리집 책장</b>을 한 파일에 담아 두었다가 그대로 복원할 수 있어요. 예전 독서기록 전용 JSON을 가져와도 나머지 기록은 그대로 남습니다.</p>
       <div class="data-actions">
         <button class="btn btn-ghost" type="button" id="shExportBtn">JSON 내보내기 (전체)</button>
         <button class="btn btn-ghost" type="button" id="shImportBtn">JSON 가져오기</button>
@@ -1184,7 +1274,7 @@ td.mn-cnt{color:var(--mn);font-weight:600}
 
   <footer>
     모든 기록은 이 기기의 브라우저에만 저장됩니다.<br>
-    <span class="serif">한 권 한 권이 쌓여 한 장의 책장이 됩니다.</span>
+    <span class="serif">한 권 한 권이 쌓여 민아의 책장이 됩니다.</span>
   </footer>
 </div>
 
@@ -1421,6 +1511,11 @@ function renderSummary(){
   var mc = countsFor(currentMonthKey());
   $('#statMonth').textContent = '이번 달 ' + (mc.ko + mc.en) + '권 · 한글 ' + mc.ko + ' · 영어 ' + mc.en;
 
+  var heroMonth = $('#heroMonth');
+  if (heroMonth) heroMonth.textContent = mc.ko + mc.en;
+  var heroTotal = $('#heroTotal');
+  if (heroTotal) heroTotal.textContent = total;
+
   var bar = document.querySelector('.ratio-bar');
   bar.setAttribute('aria-label', total
     ? '전체 ' + total + '권 중 한글책 ' + koPct + '퍼센트, 영어책 ' + enPct + '퍼센트'
@@ -1586,21 +1681,35 @@ function renderStats(){
 function emptyHTML(){
   return '' +
   '<div class="empty">' +
-    '<svg viewBox="0 0 160 118" aria-hidden="true">' +
-      '<ellipse cx="80" cy="104" rx="56" ry="5" fill="#EFE5D5"/>' +
-      '<rect x="30" y="80" width="26" height="22" rx="4" fill="#D97A5F"/>' +
-      '<rect x="34" y="80" width="5" height="22" fill="#B94F38" opacity=".35"/>' +
-      '<rect x="58" y="66" width="22" height="36" rx="4" fill="#4E8A8B"/>' +
-      '<rect x="62" y="66" width="4" height="36" fill="#2F6467" opacity=".35"/>' +
-      '<rect x="82" y="88" width="30" height="14" rx="3" fill="#E0B96A"/>' +
-      '<rect x="86" y="88" width="5" height="14" fill="#BE8A2E" opacity=".4"/>' +
-      '<rect x="114" y="72" width="16" height="30" rx="3" transform="rotate(9 122 87)" fill="#C9B79A"/>' +
-      '<path d="M44 62c10-6 20-6 30 0" stroke="#D8C9B2" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<svg viewBox="0 0 170 130" aria-hidden="true">' +
+      '<circle cx="85" cy="68" r="52" fill="#FBF1E6"/>' +
+      '<ellipse cx="85" cy="116" rx="50" ry="5" fill="#EFE5D5"/>' +
+      '<rect x="40" y="98" width="90" height="17" rx="4" fill="#D97A5F"/>' +
+      '<rect x="44" y="98" width="6" height="17" fill="#B94F38" opacity=".3"/>' +
+      '<rect x="47" y="81" width="78" height="17" rx="4" fill="#EEDCB4"/>' +
+      '<rect x="51" y="81" width="5" height="17" fill="#BE8A2E" opacity=".32"/>' +
+      '<rect x="43" y="64" width="86" height="17" rx="4" fill="#7FA9A6"/>' +
+      '<rect x="47" y="64" width="5" height="17" fill="#2F6467" opacity=".3"/>' +
+      '<path d="M114 64h9v18l-4.5-4.6-4.5 4.6z" fill="#E9C78C"/>' +
+      '<path d="M60 64V38" stroke="#93A882" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M60 50c-6-1-9-5-9-9 5 0 8 3 9 9z" fill="#A9BC97"/>' +
+      '<g transform="translate(60 30)">' +
+        '<circle cx="0" cy="-7.4" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="6.4" cy="-3.7" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="6.4" cy="3.7" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="0" cy="7.4" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="-6.4" cy="3.7" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="-6.4" cy="-3.7" r="4.3" fill="#F0C2B4"/>' +
+        '<circle cx="0" cy="0" r="3.3" fill="#E9C78C"/>' +
+      '</g>' +
+      '<path d="M128 22l2.6 5.4 5.9.7-4.3 4.1 1.1 5.8-5.3-3-5.3 3 1.1-5.8-4.3-4.1 5.9-.7z" fill="#E9C78C"/>' +
+      '<circle cx="34" cy="40" r="2.6" fill="#E7A996"/>' +
+      '<circle cx="148" cy="78" r="2.2" fill="#BCD6D4"/>' +
     '</svg>' +
-    '<h3>아직 기록한 책이 없어요</h3>' +
-    '<p>오늘 읽은 책 한 권을 적어 보세요. 쌓일수록 아이의 책장이 보여요.</p>' +
+    '<h3>민아의 첫 책을 기다리고 있어요</h3>' +
+    '<p>민아가 오늘 읽은 책 한 권을 적어 보세요. 쌓일수록 책장이 풍성해져요.</p>' +
     '<div class="empty-actions">' +
-      '<button class="btn btn-primary" type="button" data-empty="add">첫 기록 적기</button>' +
+      '<button class="btn btn-primary" type="button" data-empty="add">첫 책 기록하기</button>' +
       '<button class="btn btn-ghost" type="button" data-empty="sample">샘플 데이터 채우기</button>' +
     '</div>' +
   '</div>';
@@ -1730,7 +1839,7 @@ function resetForm(keepLang){
 
 function exitEditMode(){
   editingId = null;
-  $('#formTitle').textContent = '한 권 기록하기';
+  $('#formTitle').textContent = '민아의 한 권 기록하기';
   $('#submitBtn').textContent = '기록 추가';
   $('#cancelEdit').hidden = true;
   $('#editHint').hidden = true;
@@ -2700,7 +2809,7 @@ function gdClearAll(){
   if (!entries.length) { toast('지울 감사일기가 없어요.'); return; }
   openModal({
     title: '감사일기를 모두 비울까요?',
-    body: entries.length + '일의 감사일기가 모두 지워집니다. 딸 독서기록·엄마 독서기록·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
+    body: entries.length + '일의 감사일기가 모두 지워집니다. 민아의 독서기록·엄마 독서기록·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
     actions: [
       { label: '감사일기만 비우기', danger: true, onClick: function(){
           entries = [];
@@ -3161,7 +3270,7 @@ function shClearAll(){
   if (!books.length) { toast('지울 책이 없어요.'); return; }
   openModal({
     title: '책장을 모두 비울까요?',
-    body: books.length + '권의 책장 기록이 모두 지워집니다. 딸 독서기록·엄마 독서기록·감사일기는 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
+    body: books.length + '권의 책장 기록이 모두 지워집니다. 민아의 독서기록·엄마 독서기록·감사일기는 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
     actions: [
       { label: '책장만 비우기', danger: true, onClick: function(){
           books = [];
@@ -3791,7 +3900,7 @@ function mnClearAll(){
   if (!momRecords.length) { toast('지울 엄마 독서기록이 없어요.'); return; }
   openModal({
     title: '엄마 독서기록을 모두 비울까요?',
-    body: momRecords.length + '권의 엄마 독서기록이 모두 지워집니다. 딸 독서기록·감사일기·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
+    body: momRecords.length + '권의 엄마 독서기록이 모두 지워집니다. 민아의 독서기록·감사일기·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
     actions: [
       { label: '엄마 독서기록만 비우기', danger: true, onClick: function(){
           momRecords = [];
@@ -3814,9 +3923,9 @@ var VIEWS = {
     tab: '#tabReading',
     panel: '#viewReading',
     eyebrow: '우리 집 독서 노트',
-    title: '딸 독서기록',
-    lede: '한글책과 영어책, 한 권씩 쌓이는 기록',
-    doc: '딸 독서기록 · 우리 집 독서 노트'
+    title: '민아의 독서기록',
+    lede: '한글책과 영어책, 한 권씩 쌓이는 민아의 기록',
+    doc: '민아의 독서기록 · 우리 집 독서 노트'
   },
   mom: {
     tab: '#tabMom',
@@ -4006,16 +4115,16 @@ function bindEvents(){
   $('#clearBtn').addEventListener('click', function(){
     if (records.length === 0) { toast('지울 기록이 없어요.'); return; }
     openModal({
-      title: '딸 독서기록을 모두 비울까요?',
-      body: records.length + '권의 딸 독서기록이 모두 지워집니다. 엄마 독서기록·감사일기·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
+      title: '민아의 독서기록을 모두 비울까요?',
+      body: '민아의 독서기록 ' + records.length + '권이 모두 지워집니다. 엄마 독서기록·감사일기·책장은 그대로 남아요. 필요하면 먼저 JSON으로 내보내 두세요.',
       actions: [
-        { label: '딸 독서기록만 비우기', danger: true, onClick: function(){
+        { label: '민아의 독서기록만 비우기', danger: true, onClick: function(){
             records = [];
             filterMonth = null;
             exitEditMode();
             resetForm(true);
             save(); renderAll();
-            toast('딸 독서기록을 모두 비웠어요.');
+            toast('민아의 독서기록을 모두 비웠어요.');
           } },
         { label: '취소' }
       ]
