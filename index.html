@@ -203,6 +203,25 @@ tr.total-row td{border-top:1px solid var(--line-strong);background:#FAF4E8;font-
 tr.total-row{cursor:default}
 tr.total-row:hover td{background:#FAF4E8}
 
+/* ---------- 일별 보기 ---------- */
+.day-nav{display:flex;align-items:center;gap:7px;margin:-2px 0 10px;flex-wrap:wrap}
+.day-nav[hidden]{display:none}
+.day-nav-btn{width:28px;height:28px;padding:0;border:1px solid var(--line-strong);background:#FFFEFB;color:var(--ink-soft);border-radius:8px;font:inherit;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.day-nav-btn:hover{background:var(--paper-deep);color:var(--ink)}
+.day-nav-label{font-size:13px;font-weight:600;color:var(--ink);min-width:98px;text-align:center;font-variant-numeric:tabular-nums}
+.day-nav-today{border:1px solid var(--line-strong);background:transparent;color:var(--ink-soft);font:inherit;font-size:11.5px;padding:4px 9px;border-radius:99px;cursor:pointer}
+.day-nav-today:hover{background:var(--paper-deep);color:var(--ink)}
+.mn-day .day-nav-label{color:var(--mn-deep)}
+.mn-day .day-nav-today{color:var(--mn)}
+.day-hit{fill:transparent;cursor:pointer}
+svg .day-bar{cursor:pointer;transition:opacity .12s}
+svg .day-bar:hover{opacity:.82}
+svg .sel-band{fill:rgba(190,138,46,.13)}
+.mn-day svg .sel-band{fill:rgba(123,58,85,.12)}
+.d-today{font-size:8.5px;fill:var(--gold);font-weight:700;font-family:inherit}
+.day-hint{margin:9px 2px 0;font-size:11.5px;color:var(--ink-faint);line-height:1.6}
+.day-hint[hidden]{display:none}
+
 /* ---------- book list ---------- */
 .chip-filter{margin-left:auto;border:1px solid var(--line-strong);background:var(--paper-deep);color:var(--ink);font:inherit;font-size:11.5px;padding:4px 9px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:5px}
 .chip-filter:hover{background:#EFE5D5}
@@ -828,15 +847,22 @@ td.mn-cnt{color:var(--mn);font-weight:600}
   <section class="card stats-card" id="statsCard">
     <div class="section-head">
       <span class="num">02</span>
-      <h2>월별 통계</h2>
+      <h2>독서 통계</h2>
       <div class="stats-tools">
         <div class="tabs" role="tablist" aria-label="통계 기간">
+          <button class="tab" type="button" data-mode="daily" role="tab" aria-selected="false">일별</button>
           <button class="tab active" type="button" data-mode="recent6" role="tab" aria-selected="true">6개월</button>
           <button class="tab" type="button" data-mode="recent12" role="tab" aria-selected="false">12개월</button>
           <button class="tab" type="button" data-mode="year" role="tab" aria-selected="false">연도별</button>
         </div>
         <select class="select" id="yearSelect" aria-label="연도 선택" hidden></select>
       </div>
+    </div>
+    <div class="day-nav" id="dayNav" hidden>
+      <button class="day-nav-btn" type="button" id="dayPrev" aria-label="이전 달">&lsaquo;</button>
+      <span class="day-nav-label" id="dayMonthLabel">이번 달</span>
+      <button class="day-nav-btn" type="button" id="dayNext" aria-label="다음 달">&rsaquo;</button>
+      <button class="day-nav-today" type="button" id="dayTodayBtn">이번 달</button>
     </div>
     <div class="legend">
       <span class="dot ko"></span>한글책
@@ -852,6 +878,15 @@ td.mn-cnt{color:var(--mn);font-weight:600}
         <tbody id="mTableBody"></tbody>
       </table>
     </div>
+    <div class="table-wrap" id="dayTableWrap" hidden>
+      <table class="mtable">
+        <thead>
+          <tr><th>날짜</th><th class="num-col">한글책</th><th class="num-col">영어책</th><th class="num-col">합계</th></tr>
+        </thead>
+        <tbody id="dayTableBody"></tbody>
+      </table>
+    </div>
+    <p class="day-hint" id="dayHint" hidden>막대나 날짜를 누르면 그날 읽은 책만 아래 목록에 보여요.</p>
   </section>
 
   <!-- 04 목록 -->
@@ -957,19 +992,26 @@ td.mn-cnt{color:var(--mn);font-weight:600}
       <div class="genre-list mn-genre" id="mnGenreList"></div>
     </section>
 
-    <!-- 04 월별 통계 -->
+    <!-- 04 월별·일별 통계 -->
     <section class="card stats-card" id="mnStatsCard">
       <div class="section-head">
         <span class="num mn-num">03</span>
-        <h2>월별 통계</h2>
+        <h2>독서 통계</h2>
         <div class="stats-tools">
           <div class="tabs" role="tablist" aria-label="통계 기간" id="mnModeTabs">
+            <button class="mtab" type="button" data-mnmode="daily" role="tab" aria-selected="false">일별</button>
             <button class="mtab" type="button" data-mnmode="recent6" role="tab" aria-selected="false">6개월</button>
             <button class="mtab active" type="button" data-mnmode="recent12" role="tab" aria-selected="true">12개월</button>
             <button class="mtab" type="button" data-mnmode="year" role="tab" aria-selected="false">연도별</button>
           </div>
           <select class="select" id="mnYearSelect" aria-label="연도 선택" hidden></select>
         </div>
+      </div>
+      <div class="day-nav mn-day" id="mnDayNav" hidden>
+        <button class="day-nav-btn" type="button" id="mnDayPrev" aria-label="이전 달">&lsaquo;</button>
+        <span class="day-nav-label" id="mnDayMonthLabel">이번 달</span>
+        <button class="day-nav-btn" type="button" id="mnDayNext" aria-label="다음 달">&rsaquo;</button>
+        <button class="day-nav-today" type="button" id="mnDayTodayBtn">이번 달</button>
       </div>
       <div class="legend">
         <span class="dot mn"></span>엄마가 읽은 책
@@ -984,6 +1026,15 @@ td.mn-cnt{color:var(--mn);font-weight:600}
           <tbody id="mnTableBody"></tbody>
         </table>
       </div>
+      <div class="table-wrap" id="mnDayTableWrap" hidden>
+        <table class="mtable">
+          <thead>
+            <tr><th>날짜</th><th class="num-col">권수</th><th class="num-col">별점 평균</th></tr>
+          </thead>
+          <tbody id="mnDayTableBody"></tbody>
+        </table>
+      </div>
+      <p class="day-hint" id="mnDayHint" hidden>막대나 날짜를 누르면 그날 읽은 책만 아래 목록에 보여요.</p>
     </section>
 
     <!-- 05 목록 -->
@@ -1317,6 +1368,8 @@ var lang = 'ko';
 var statsMode = 'recent12';
 var statsYear = new Date().getFullYear();
 var filterMonth = null;
+var filterDay = null;
+var statsDayMonth = currentMonthKey();
 var storageOK = true;
 var toastTimer = null;
 
@@ -1343,6 +1396,8 @@ var mnMode = 'recent12';
 var mnYear = new Date().getFullYear();
 var mnFilterMonth = null;
 var mnFilterCat = null;
+var mnFilterDay = null;
+var mnDayMonth = currentMonthKey();
 
 /* ---------- utils ---------- */
 var WEEK = ['일','월','화','수','목','금','토'];
@@ -1362,6 +1417,15 @@ function currentMonthKey(){ return todayISO().slice(0, 7); }
 function monthLabel(key){
   var parts = key.split('-');
   return parts[0] + '년 ' + Number(parts[1]) + '월';
+}
+function daysInMonth(key){
+  var p = key.split('-').map(Number);
+  return new Date(p[0], p[1], 0).getDate();
+}
+function shiftMonthKey(key, delta){
+  var p = key.split('-').map(Number);
+  var d = new Date(p[0], p[1] - 1 + delta, 1);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
 }
 function dateLabel(iso){
   var p = iso.split('-').map(Number);
@@ -1652,9 +1716,164 @@ function renderTable(data){
   $('#statsNote').textContent = note;
 }
 
+/* ---------- render: 일별 통계 ---------- */
+function dayCountsFor(key){
+  var ko = 0, en = 0;
+  for (var i = 0; i < records.length; i++) {
+    var r = records[i];
+    if (r.date === key) { if (r.lang === 'en') en++; else ko++; }
+  }
+  return { ko: ko, en: en, total: ko + en };
+}
+
+function renderDayChart(){
+  var wrap = $('#chartWrap');
+  if (!wrap) return;
+  var W = Math.max(260, Math.round(wrap.clientWidth || 660));
+  var H = W < 460 ? 200 : 240;
+  var padL = W < 400 ? 24 : 30, padR = 8, padT = 26, padB = 34;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var baseY = padT + plotH;
+  var n = daysInMonth(statsDayMonth);
+  var todayKey = todayISO();
+  var isCur = statsDayMonth === currentMonthKey();
+
+  var days = [], maxVal = 0;
+  for (var i = 1; i <= n; i++) {
+    var key = statsDayMonth + '-' + pad2(i);
+    var c = dayCountsFor(key);
+    days.push({ day: i, key: key, ko: c.ko, en: c.en, t: c.total });
+    if (c.total > maxVal) maxVal = c.total;
+  }
+
+  var step = Math.max(1, niceStep(maxVal / 4));
+  var top = step * 4;
+  var ticks = 4;
+  if (maxVal <= 2) { top = 2; ticks = 2; step = 1; }
+  else if (maxVal <= 4) { top = 4; ticks = 4; step = 1; }
+  var group = plotW / n;
+  var bw = Math.min(16, Math.max(4, group * 0.62));
+  var rx = Math.min(3, bw / 2.4);
+
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + monthLabel(statsDayMonth) + ' 일별 한글책·영어책 권수 막대 그래프">';
+
+  for (var g = 0; g <= ticks; g++) {
+    var val = step * g;
+    var gy = baseY - (val / top) * plotH;
+    svg += '<line class="grid' + (g === 0 ? ' axis' : '') + '" x1="' + padL + '" y1="' + gy.toFixed(1) +
+           '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '"></line>';
+    svg += '<text class="ylab" x="' + (padL - 6) + '" y="' + (gy + 3.4).toFixed(1) + '" text-anchor="end">' + val + '</text>';
+  }
+
+  var todayIdx = isCur ? Number(todayKey.slice(8, 10)) - 1 : -1;
+  if (todayIdx >= 0 && todayIdx < n) {
+    svg += '<rect class="now-band" x="' + (padL + group * todayIdx + 1).toFixed(1) + '" y="' + padT +
+           '" width="' + Math.max(2, group - 2).toFixed(1) + '" height="' + plotH + '" rx="5"></rect>';
+  }
+  var selIdx = (filterDay && filterDay.slice(0, 7) === statsDayMonth) ? Number(filterDay.slice(8, 10)) - 1 : -1;
+  if (selIdx >= 0 && selIdx < n) {
+    svg += '<rect class="sel-band" x="' + (padL + group * selIdx + 1).toFixed(1) + '" y="' + padT +
+           '" width="' + Math.max(2, group - 2).toFixed(1) + '" height="' + plotH + '" rx="5"></rect>';
+  }
+
+  days.forEach(function(d, idx){
+    if (!d.t) return;
+    var cx = padL + group * idx + group / 2;
+    var x = cx - bw / 2;
+    var hKo = d.ko > 0 ? Math.max(1.6, (d.ko / top) * plotH) : 0;
+    var hEn = d.en > 0 ? Math.max(1.6, (d.en / top) * plotH) : 0;
+    var tip = shortDate(d.key) + ' · ' + d.t + '권 (한글 ' + d.ko + ' · 영어 ' + d.en + ')';
+    if (d.ko > 0) {
+      svg += '<rect class="bar ko day-bar" x="' + x.toFixed(1) + '" y="' + (baseY - hKo).toFixed(1) +
+             '" width="' + bw.toFixed(1) + '" height="' + hKo.toFixed(1) +
+             '" rx="' + (d.en > 0 ? 0 : rx) + '"><title>' + tip + '</title></rect>';
+    }
+    if (d.en > 0) {
+      svg += '<rect class="bar en day-bar" x="' + x.toFixed(1) + '" y="' + (baseY - hKo - hEn).toFixed(1) +
+             '" width="' + bw.toFixed(1) + '" height="' + hEn.toFixed(1) + '" rx="' + rx +
+             '"><title>' + tip + '</title></rect>';
+    }
+  });
+
+  var mark = {};
+  mark[1] = true; mark[n] = true;
+  for (var m = 5; m < n - 1; m += 5) mark[m] = true;
+  if (todayIdx >= 0) mark[todayIdx + 1] = true;
+  days.forEach(function(d, idx){
+    if (!mark[d.day]) return;
+    var cx = padL + group * idx + group / 2;
+    var isToday = idx === todayIdx;
+    svg += '<text class="xlab' + (isToday ? ' now' : '') + '" x="' + cx.toFixed(1) + '" y="' + (baseY + 15) +
+           '" text-anchor="middle">' + d.day + '</text>';
+  });
+  if (todayIdx >= 0 && todayIdx < n) {
+    var tcx = padL + group * todayIdx + group / 2;
+    svg += '<text class="d-today" x="' + tcx.toFixed(1) + '" y="' + (baseY + 27) + '" text-anchor="middle">오늘</text>';
+  }
+
+  days.forEach(function(d, idx){
+    if (!d.t) return;
+    var hit = shortDate(d.key) + ' · ' + d.t + '권 (한글 ' + d.ko + ' · 영어 ' + d.en + ')';
+    svg += '<rect class="day-hit" data-day="' + d.key + '" x="' + (padL + group * idx).toFixed(1) + '" y="' + padT +
+           '" width="' + group.toFixed(1) + '" height="' + plotH + '"><title>' + hit + '</title></rect>';
+  });
+
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+}
+
+function renderDayTable(){
+  var tb = $('#dayTableBody');
+  if (!tb) return;
+  var n = daysInMonth(statsDayMonth);
+  var todayKey = todayISO();
+  var rows = [], sumKo = 0, sumEn = 0;
+  for (var i = n; i >= 1; i--) {
+    var key = statsDayMonth + '-' + pad2(i);
+    var c = dayCountsFor(key);
+    if (!c.total) continue;
+    rows.push({ day: i, key: key, ko: c.ko, en: c.en, total: c.total });
+    sumKo += c.ko; sumEn += c.en;
+  }
+  var html = '';
+  rows.forEach(function(d){
+    var cls = [];
+    if (d.key === todayKey) cls.push('is-now');
+    if (filterDay === d.key) cls.push('is-selected');
+    html += '<tr data-day="' + d.key + '"' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + ' title="이 날의 기록만 보기">' +
+            '<td class="m">' + d.day + '일' + (d.key === todayKey ? ' · 오늘' : '') + '</td>' +
+            '<td class="n ko-num">' + (d.ko || '-') + '</td>' +
+            '<td class="n en-num">' + (d.en || '-') + '</td>' +
+            '<td class="n">' + d.total + '</td></tr>';
+  });
+  if (rows.length) {
+    html += '<tr class="total-row"><td class="m">합계</td>' +
+            '<td class="n ko-num">' + sumKo + '</td>' +
+            '<td class="n en-num">' + sumEn + '</td>' +
+            '<td class="n">' + (sumKo + sumEn) + '</td></tr>';
+  } else {
+    html = '<tr class="total-row"><td colspan="4" style="text-align:center;font-weight:400;color:var(--ink-faint)">이 달에는 기록이 없어요</td></tr>';
+  }
+  tb.innerHTML = html;
+
+  $('#statsNote').textContent = monthLabel(statsDayMonth) + ' · 총 ' + (sumKo + sumEn) + '권' +
+    (rows.length ? ' · 읽은 날 ' + rows.length + '일' : '');
+}
+
 function renderStats(){
+  var dayMode = statsMode === 'daily';
+  var dayNav = $('#dayNav');
+  if (dayNav) dayNav.hidden = !dayMode;
+  var dayLabelEl = $('#dayMonthLabel');
+  if (dayLabelEl) dayLabelEl.textContent = monthLabel(statsDayMonth);
+  var yearSel = $('#yearSelect');
+  if (yearSel) yearSel.hidden = statsMode !== 'year';
+
   var empty = records.length === 0;
   var tableWrap = $('#readTableWrap');
+  var dayTableWrap = $('#dayTableWrap');
+  var dayHint = $('#dayHint');
   if (empty) {
     $('#chartWrap').innerHTML =
       '<div class="chart-empty">' +
@@ -1665,13 +1884,23 @@ function renderStats(){
           '<path d="M14 36h66" stroke="#D9CAB4" stroke-width="2" stroke-linecap="round"/>' +
           '<path d="M20 30h54" stroke="#E4D7C3" stroke-width="2" stroke-linecap="round"/>' +
         '</svg>' +
-        '<p>기록이 쌓이면 월별 그래프가 채워져요</p>' +
+        '<p>' + (dayMode ? '기록이 쌓이면 일별 그래프가 채워져요' : '기록이 쌓이면 월별 그래프가 채워져요') + '</p>' +
       '</div>';
     tableWrap.hidden = true;
+    if (dayTableWrap) dayTableWrap.hidden = true;
+    if (dayHint) dayHint.hidden = true;
     $('#statsNote').textContent = '아직 기록 없음';
     return;
   }
-  tableWrap.hidden = false;
+  tableWrap.hidden = dayMode;
+  if (dayTableWrap) dayTableWrap.hidden = !dayMode;
+  if (dayHint) dayHint.hidden = !dayMode;
+
+  if (dayMode) {
+    renderDayChart();
+    renderDayTable();
+    return;
+  }
   var data = statsData();
   renderChart(data);
   renderTable(data);
@@ -1740,12 +1969,18 @@ function recordHTML(r){
 function renderList(){
   var body = $('#listBody');
   var rows = sorted();
-  var filtered = filterMonth ? rows.filter(function(r){ return r.date.slice(0, 7) === filterMonth; }) : rows;
+  var filtered = filterDay
+    ? rows.filter(function(r){ return r.date === filterDay; })
+    : filterMonth ? rows.filter(function(r){ return r.date.slice(0, 7) === filterMonth; }) : rows;
 
   $('#listCount').textContent = filtered.length + '권';
 
   var chip = $('#filterChip');
-  if (filterMonth) {
+  if (filterDay) {
+    chip.hidden = false;
+    chip.innerHTML = esc(shortDate(filterDay)) + ' <span aria-hidden="true">✕</span>';
+    chip.setAttribute('aria-label', dateLabel(filterDay) + ' 필터 해제');
+  } else if (filterMonth) {
     chip.hidden = false;
     chip.innerHTML = esc(monthLabel(filterMonth)) + ' <span aria-hidden="true">✕</span>';
     chip.setAttribute('aria-label', monthLabel(filterMonth) + ' 필터 해제');
@@ -2232,10 +2467,12 @@ function handleImportFile(file){
             if (cleanBooks) {
               records = cleanBooks;
               if (filterMonth) filterMonth = null;
+              filterDay = null;
               exitEditMode();
             }
             if (cleanMom) {
               setMomRecords(cleanMom);
+              mnFilterDay = null;
               mnFilterMonth = null;
               mnFilterCat = null;
               mnExitEdit();
@@ -3571,7 +3808,146 @@ function mnRenderTable(data){
     ? mnYear + '년 · 총 ' + sum + '권'
     : (mnMode === 'recent6' ? '최근 6개월' : '최근 12개월') + ' · 총 ' + sum + '권';
 }
+/* ---------- 엄마 독서기록: 일별 ---------- */
+function mnDayCountsFor(key){
+  var n = 0, rsum = 0, rated = 0;
+  for (var i = 0; i < momRecords.length; i++) {
+    var r = momRecords[i];
+    if (r.date !== key) continue;
+    n++;
+    if (r.rating > 0) { rated++; rsum += r.rating; }
+  }
+  return { n: n, rsum: rsum, rated: rated, avg: rated ? rsum / rated : 0 };
+}
+
+function mnRenderDayChart(){
+  var wrap = $('#mnChartWrap');
+  if (!wrap) return;
+  var W = Math.max(260, Math.round(wrap.clientWidth || 660));
+  var H = W < 460 ? 200 : 240;
+  var padL = W < 400 ? 24 : 30, padR = 8, padT = 26, padB = 34;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var baseY = padT + plotH;
+  var n = daysInMonth(mnDayMonth);
+  var todayKey = todayISO();
+  var isCur = mnDayMonth === currentMonthKey();
+
+  var days = [], maxVal = 0;
+  for (var i = 1; i <= n; i++) {
+    var key = mnDayMonth + '-' + pad2(i);
+    var c = mnDayCountsFor(key);
+    days.push({ day: i, key: key, n: c.n });
+    if (c.n > maxVal) maxVal = c.n;
+  }
+
+  var step = Math.max(1, niceStep(maxVal / 4));
+  var top = step * 4;
+  var ticks = 4;
+  if (maxVal <= 2) { top = 2; ticks = 2; step = 1; }
+  else if (maxVal <= 4) { top = 4; ticks = 4; step = 1; }
+  var group = plotW / n;
+  var bw = Math.min(16, Math.max(4, group * 0.62));
+  var rx = Math.min(3, bw / 2.4);
+
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + monthLabel(mnDayMonth) + ' 일별 엄마 독서 권수 막대 그래프">';
+  for (var g = 0; g <= ticks; g++) {
+    var val = step * g;
+    var gy = baseY - (val / top) * plotH;
+    svg += '<line class="mn-axis' + (g === 0 ? ' base' : '') + '" x1="' + padL + '" y1="' + gy.toFixed(1) +
+           '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '"></line>';
+    svg += '<text class="ylab" x="' + (padL - 6) + '" y="' + (gy + 3.4).toFixed(1) + '" text-anchor="end">' + val + '</text>';
+  }
+
+  var todayIdx = isCur ? Number(todayKey.slice(8, 10)) - 1 : -1;
+  if (todayIdx >= 0 && todayIdx < n) {
+    svg += '<rect class="now-band" x="' + (padL + group * todayIdx + 1).toFixed(1) + '" y="' + padT +
+           '" width="' + Math.max(2, group - 2).toFixed(1) + '" height="' + plotH + '" rx="5"></rect>';
+  }
+  var selIdx = (mnFilterDay && mnFilterDay.slice(0, 7) === mnDayMonth) ? Number(mnFilterDay.slice(8, 10)) - 1 : -1;
+  if (selIdx >= 0 && selIdx < n) {
+    svg += '<rect class="sel-band" x="' + (padL + group * selIdx + 1).toFixed(1) + '" y="' + padT +
+           '" width="' + Math.max(2, group - 2).toFixed(1) + '" height="' + plotH + '" rx="5"></rect>';
+  }
+
+  days.forEach(function(d, idx){
+    if (!d.n) return;
+    var cx = padL + group * idx + group / 2;
+    var hb = Math.max(2, (d.n / top) * plotH);
+    svg += '<rect class="bar mn day-bar" x="' + (cx - bw / 2).toFixed(1) + '" y="' + (baseY - hb).toFixed(1) +
+           '" width="' + bw.toFixed(1) + '" height="' + hb.toFixed(1) + '" rx="' + rx +
+           '"><title>' + shortDate(d.key) + ' · ' + d.n + '권</title></rect>';
+  });
+
+  var mark = {};
+  mark[1] = true; mark[n] = true;
+  for (var m = 5; m < n - 1; m += 5) mark[m] = true;
+  if (todayIdx >= 0) mark[todayIdx + 1] = true;
+  days.forEach(function(d, idx){
+    if (!mark[d.day]) return;
+    var cx = padL + group * idx + group / 2;
+    var isToday = idx === todayIdx;
+    svg += '<text class="xlab' + (isToday ? ' now' : '') + '" x="' + cx.toFixed(1) + '" y="' + (baseY + 15) +
+           '" text-anchor="middle">' + d.day + '</text>';
+  });
+  if (todayIdx >= 0 && todayIdx < n) {
+    var tcx = padL + group * todayIdx + group / 2;
+    svg += '<text class="d-today" x="' + tcx.toFixed(1) + '" y="' + (baseY + 27) + '" text-anchor="middle">오늘</text>';
+  }
+
+  days.forEach(function(d, idx){
+    if (!d.n) return;
+    var hit = shortDate(d.key) + ' · ' + d.n + '권';
+    svg += '<rect class="day-hit" data-day="' + d.key + '" x="' + (padL + group * idx).toFixed(1) + '" y="' + padT +
+           '" width="' + group.toFixed(1) + '" height="' + plotH + '"><title>' + hit + '</title></rect>';
+  });
+
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+}
+
+function mnRenderDayTable(){
+  var tb = $('#mnDayTableBody');
+  if (!tb) return;
+  var n = daysInMonth(mnDayMonth);
+  var todayKey = todayISO();
+  var rows = [], sum = 0, rsum = 0, rated = 0;
+  for (var i = n; i >= 1; i--) {
+    var key = mnDayMonth + '-' + pad2(i);
+    var c = mnDayCountsFor(key);
+    if (!c.n) continue;
+    rows.push({ day: i, key: key, n: c.n, avg: c.avg });
+    sum += c.n; rsum += c.rsum; rated += c.rated;
+  }
+  var html = '';
+  rows.forEach(function(d){
+    var cls = [];
+    if (d.key === todayKey) cls.push('is-now');
+    if (mnFilterDay === d.key) cls.push('is-selected');
+    html += '<tr data-day="' + d.key + '"' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + ' title="이 날의 기록만 보기">' +
+            '<td class="m">' + d.day + '일' + (d.key === todayKey ? ' · 오늘' : '') + '</td>' +
+            '<td class="n mn-cnt">' + d.n + '</td>' +
+            '<td class="n">' + (d.avg ? d.avg.toFixed(1) : '-') + '</td></tr>';
+  });
+  if (rows.length) {
+    html += '<tr class="total-row"><td class="m">합계</td>' +
+            '<td class="n mn-cnt">' + sum + '</td>' +
+            '<td class="n">' + (rated ? (rsum / rated).toFixed(1) : '-') + '</td></tr>';
+  } else {
+    html = '<tr class="total-row"><td colspan="3" style="text-align:center;font-weight:400;color:var(--ink-faint)">이 달에는 기록이 없어요</td></tr>';
+  }
+  tb.innerHTML = html;
+
+  $('#mnStatsNote').textContent = monthLabel(mnDayMonth) + ' · 총 ' + sum + '권' +
+    (rows.length ? ' · 읽은 날 ' + rows.length + '일' : '');
+}
+
 function mnRenderStats(){
+  var dayMode = mnMode === 'daily';
+  var dayNav = $('#mnDayNav');
+  if (dayNav) dayNav.hidden = !dayMode;
+  var dayLabelEl = $('#mnDayMonthLabel');
+  if (dayLabelEl) dayLabelEl.textContent = monthLabel(mnDayMonth);
   var sel = $('#mnYearSelect');
   if (sel) {
     sel.hidden = mnMode !== 'year';
@@ -3586,6 +3962,8 @@ function mnRenderStats(){
   }
   var empty = momRecords.length === 0;
   var tableWrap = $('#mnTableWrap');
+  var dayTableWrap = $('#mnDayTableWrap');
+  var dayHint = $('#mnDayHint');
   if (empty) {
     $('#mnChartWrap').innerHTML =
       '<div class="mn-chart-empty">' +
@@ -3595,13 +3973,23 @@ function mnRenderStats(){
           '<rect x="66" y="58" width="20" height="12" rx="3" fill="#EBD9E1"/>' +
           '<path d="M16 34h66" stroke="#DCC6D1" stroke-width="2" stroke-linecap="round"/>' +
         '</svg>' +
-        '<p>책을 기록하면 월별 그래프가 채워져요</p>' +
+        '<p>' + (dayMode ? '책을 기록하면 일별 그래프가 채워져요' : '책을 기록하면 월별 그래프가 채워져요') + '</p>' +
       '</div>';
     if (tableWrap) tableWrap.hidden = true;
+    if (dayTableWrap) dayTableWrap.hidden = true;
+    if (dayHint) dayHint.hidden = true;
     $('#mnStatsNote').textContent = '아직 기록 없음';
     return;
   }
-  if (tableWrap) tableWrap.hidden = false;
+  if (tableWrap) tableWrap.hidden = dayMode;
+  if (dayTableWrap) dayTableWrap.hidden = !dayMode;
+  if (dayHint) dayHint.hidden = !dayMode;
+
+  if (dayMode) {
+    mnRenderDayChart();
+    mnRenderDayTable();
+    return;
+  }
   var data = mnStatsData();
   mnRenderChart(data);
   mnRenderTable(data);
@@ -3649,7 +4037,9 @@ function mnRenderList(){
   if (!body) return;
   var all = sortedMom();
   var rows = all.filter(function(r){
-    if (mnFilterMonth && r.date.slice(0, 7) !== mnFilterMonth) return false;
+    if (mnFilterDay) {
+      if (r.date !== mnFilterDay) return false;
+    } else if (mnFilterMonth && r.date.slice(0, 7) !== mnFilterMonth) return false;
     if (mnFilterCat && r.category !== mnFilterCat) return false;
     return true;
   });
@@ -3660,7 +4050,11 @@ function mnRenderList(){
 
   var mc = $('#mnMonthChip');
   if (mc) {
-    if (mnFilterMonth) {
+    if (mnFilterDay) {
+      mc.hidden = false;
+      mc.innerHTML = esc(shortDate(mnFilterDay)) + ' <span aria-hidden="true">✕</span>';
+      mc.setAttribute('aria-label', dateLabel(mnFilterDay) + ' 필터 해제');
+    } else if (mnFilterMonth) {
       mc.hidden = false;
       mc.innerHTML = esc(monthLabel(mnFilterMonth)) + ' <span aria-hidden="true">✕</span>';
       mc.setAttribute('aria-label', monthLabel(mnFilterMonth) + ' 필터 해제');
@@ -3905,6 +4299,7 @@ function mnClearAll(){
       { label: '엄마 독서기록만 비우기', danger: true, onClick: function(){
           momRecords = [];
           mnFilterMonth = null;
+          mnFilterDay = null;
           mnFilterCat = null;
           mnExitEdit();
           mnResetForm();
@@ -4060,10 +4455,34 @@ function bindEvents(){
     renderStats();
   });
 
+  $('#dayPrev').addEventListener('click', function(){
+    statsDayMonth = shiftMonthKey(statsDayMonth, -1);
+    renderStats();
+  });
+  $('#dayNext').addEventListener('click', function(){
+    statsDayMonth = shiftMonthKey(statsDayMonth, 1);
+    renderStats();
+  });
+  $('#dayTodayBtn').addEventListener('click', function(){
+    statsDayMonth = currentMonthKey();
+    renderStats();
+  });
+
+  $('#statsCard').addEventListener('click', function(e){
+    var cell = e.target.closest('[data-day]');
+    if (!cell || statsMode !== 'daily') return;
+    var key = cell.getAttribute('data-day');
+    filterDay = (filterDay === key) ? null : key;
+    renderStats();
+    renderList();
+    if (filterDay) $('#listCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   $('#mTableBody').addEventListener('click', function(e){
     var tr = e.target.closest('tr');
     if (!tr || !tr.getAttribute('data-month')) return;
     var k = tr.getAttribute('data-month');
+    filterDay = null;
     filterMonth = (filterMonth === k) ? null : k;
     renderTable(statsData());
     renderList();
@@ -4071,8 +4490,9 @@ function bindEvents(){
   });
 
   $('#filterChip').addEventListener('click', function(){
+    filterDay = null;
     filterMonth = null;
-    renderTable(statsData());
+    renderStats();
     renderList();
   });
 
@@ -4089,7 +4509,7 @@ function bindEvents(){
       var kind = empty.getAttribute('data-empty');
       if (kind === 'add') { $('#fTitle').focus(); $('#formCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       else if (kind === 'sample') fillSample();
-      else if (kind === 'clearfilter') { filterMonth = null; renderTable(statsData()); renderList(); }
+      else if (kind === 'clearfilter') { filterDay = null; filterMonth = null; renderStats(); renderList(); }
     }
   });
 
@@ -4121,6 +4541,7 @@ function bindEvents(){
         { label: '민아의 독서기록만 비우기', danger: true, onClick: function(){
             records = [];
             filterMonth = null;
+            filterDay = null;
             exitEditMode();
             resetForm(true);
             save(); renderAll();
@@ -4354,18 +4775,41 @@ function bindEvents(){
     mnYear = Number(e.target.value) || new Date().getFullYear();
     mnRenderStats();
   });
+  $('#mnDayPrev').addEventListener('click', function(){
+    mnDayMonth = shiftMonthKey(mnDayMonth, -1);
+    mnRenderStats();
+  });
+  $('#mnDayNext').addEventListener('click', function(){
+    mnDayMonth = shiftMonthKey(mnDayMonth, 1);
+    mnRenderStats();
+  });
+  $('#mnDayTodayBtn').addEventListener('click', function(){
+    mnDayMonth = currentMonthKey();
+    mnRenderStats();
+  });
+  $('#mnStatsCard').addEventListener('click', function(e){
+    var cell = e.target.closest('[data-day]');
+    if (!cell || mnMode !== 'daily') return;
+    var key = cell.getAttribute('data-day');
+    mnFilterDay = (mnFilterDay === key) ? null : key;
+    mnRenderStats();
+    mnRenderList();
+    if (mnFilterDay) $('#mnListCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('#mnTableBody').addEventListener('click', function(e){
     var tr = e.target.closest('tr');
     if (!tr || !tr.getAttribute('data-mnmonth')) return;
     var k = tr.getAttribute('data-mnmonth');
+    mnFilterDay = null;
     mnFilterMonth = (mnFilterMonth === k) ? null : k;
     mnRenderTable(mnStatsData());
     mnRenderList();
     if (mnFilterMonth) $('#mnListCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#mnMonthChip').addEventListener('click', function(){
+    mnFilterDay = null;
     mnFilterMonth = null;
-    mnRenderTable(mnStatsData());
+    mnRenderStats();
     mnRenderList();
   });
   $('#mnCatChip').addEventListener('click', function(){
@@ -4399,6 +4843,7 @@ function bindEvents(){
       } else if (kind === 'sample') {
         mnFillSample();
       } else if (kind === 'clearfilter') {
+        mnFilterDay = null;
         mnFilterMonth = null;
         mnFilterCat = null;
         mnRenderCategories();
@@ -4426,7 +4871,7 @@ function bindEvents(){
   window.addEventListener('resize', function(){
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){
-      renderChart(statsData());
+      if (statsMode === 'daily') renderStats(); else renderChart(statsData());
       if (currentView === 'gratitude') gdRenderChart();
       if (currentView === 'mom') mnRenderStats();
     }, 140);
