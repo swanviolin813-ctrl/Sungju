@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="우리 집 책장">
+  <title>우리 집 책장</title>
+  <rect width="1024" height="1024" fill="#F7F3EA"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- book cover -->
+    <path d="M512 570 L138 606 L138 730 L512 686 Z" fill="#B94F38"/>
+    <path d="M512 570 L886 606 L886 730 L512 686 Z" fill="#B94F38"/>
+    <!-- pages -->
+    <path d="M512 560 L150 596 L150 706 L512 660 Z" fill="#FFFDF8" stroke="#2C2823" stroke-width="26"/>
+    <path d="M512 560 L874 596 L874 706 L512 660 Z" fill="#FFFDF8" stroke="#2C2823" stroke-width="26"/>
+    <!-- page rules -->
+    <path d="M500 608 L176 640" stroke="#D8C9B2" stroke-width="14"/>
+    <path d="M500 638 L176 670" stroke="#D8C9B2" stroke-width="14"/>
+    <path d="M524 608 L848 640" stroke="#D8C9B2" stroke-width="14"/>
+    <path d="M524 638 L848 670" stroke="#D8C9B2" stroke-width="14"/>
+    <!-- spine -->
+    <path d="M512 560 L512 660" stroke="#2C2823" stroke-width="26"/>
+    <!-- ribbon -->
+    <path d="M552 566 L606 572 L606 672 L579 646 L552 672 Z" fill="#B94F38"/>
+    <!-- sprout -->
+    <path d="M512 568 C512 496 512 462 512 400" fill="none" stroke="#2F6467" stroke-width="36"/>
+    <path d="M510 468 C462 478 418 452 404 402 C452 392 494 422 510 468 Z" fill="#4E8A8B"/>
+    <path d="M514 434 C514 388 550 354 604 342 C606 390 568 428 514 434 Z" fill="#2F6467"/>
+  </g>
+</svg>
