@@ -3358,5 +3358,13 @@ if (document.readyState === 'loading') {
 
 })();
 </script>
+<script>
+/* 홈 화면 앱(PWA) 설치를 위한 서비스 워커 등록 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* 등록 실패해도 페이지는 그대로 동작 */ });
+  });
+}
+</script>
 </body>
 </html>
