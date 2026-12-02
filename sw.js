@@ -1,5 +1,5 @@
 /* 우리 집 책장 — 홈 화면 앱 설치를 위한 최소 서비스 워커 (네트워크 우선, 오프라인 대비 캐시) */
-var CACHE = 'wurijip-bookshelf-v1';
+var CACHE = 'wurijip-bookshelf-v2';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
 
 self.addEventListener('install', function (e) {
